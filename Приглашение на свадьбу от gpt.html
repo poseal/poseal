@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Сергей & Бек-Айым — Wedding Invitation</title>
+
+<meta name="description" content="Свадебное приглашение Сергея и Бек-Айым • 15 августа 2026 • Бишкек • ресторан Тополёк">
+<meta name="theme-color" content="#B07D62">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Сергей & Бек-Айым — Wedding Invitation">
+<meta property="og:description" content="15 августа 2026 • Бишкек • ресторан «Тополёк»">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<circle cx="48" cy="60" r="28" fill="none" stroke="%23B07D62" stroke-width="7"/>
+<circle cx="72" cy="60" r="28" fill="none" stroke="%23D6B7A4" stroke-width="7"/>
+</svg>'>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+/* ======================================================
+ROOT
+====================================================== */
+
+:root{
+
+  --bg:#FEFAF7;
+  --bg-soft:#FDF8F2;
+  --accent:#B07D62;
+  --accent-light:#D6B7A4;
+  --text:#3F3028;
+  --text-soft:#7B6A60;
+  --line:#EADFD6;
+  --white:#ffffff;
+
+  --radius-xl:34px;
+  --radius-lg:26px;
+  --radius-md:20px;
+
+  --shadow:
+  0 20px 60px rgba(111, 80, 59, 0.08);
+
+  --transition:.75s ease;
+
+  --container:1200px;
+}
+
+/* ======================================================
+RESET
+====================================================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+
+/* ======================================================
+BACKGROUND
+====================================================== */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+  radial-gradient(circle at 20% 20%, rgba(176,125,98,.12), transparent 25%),
+  radial-gradient(circle at 80% 10%, rgba(176,125,98,.08), transparent 25%);
+  z-index:-3;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  opacity:.03;
+  background-image:
+  linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(0,0,0,.03) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  z-index:-2;
+}
+
+/* ======================================================
+SCROLLBAR
+====================================================== */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#F7EEE7;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#C6A48F;
+  border-radius:10px;
+}
+
+/* ======================================================
+GLOBAL
+====================================================== */
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button{
+  font-family:inherit;
+}
+
+.container{
+  width:min(100% - 40px, var(--container));
+  margin-inline:auto;
+}
+
+section{
+  padding:130px 0;
+  position:relative;
+}
+
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(46px,7vw,76px);
+  line-height:1.05;
+  letter-spacing:-0.04em;
+  text-align:center;
+  margin-bottom:22px;
+  font-weight:600;
+}
+
+.section-subtitle{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 70px;
+  color:var(--text-soft);
+  font-size:17px;
+}
+
+.eyebrow{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin-bottom:24px;
+  color:var(--accent);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-size:12px;
+  font-weight:600;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(80px) scale(.98);
+  transition:
+  opacity .9s ease,
+  transform .9s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+/* ======================================================
+SCROLL PROGRESS
+====================================================== */
+
+.scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  width:0%;
+  height:3px;
+  background:
+  linear-gradient(90deg,#B07D62,#D6B7A4);
+  z-index:9999;
+}
+
+/* ======================================================
+CURSOR GLOW
+====================================================== */
+
+.cursor-glow{
+  width:300px;
+  height:300px;
+  position:fixed;
+  border-radius:50%;
+  background:
+  radial-gradient(circle, rgba(176,125,98,.12), transparent 70%);
+  pointer-events:none;
+  z-index:-1;
+  transform:translate(-50%,-50%);
+}
+
+/* ======================================================
+PARTICLES
+====================================================== */
+
+.floating-particles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* ======================================================
+NAVIGATION
+====================================================== */
+
+.floating-nav{
+  position:fixed;
+  top:22px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1000;
+
+  display:flex;
+  gap:26px;
+
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(14px);
+
+  border:1px solid rgba(176,125,98,.12);
+
+  padding:16px 24px;
+
+  border-radius:999px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.05);
+}
+
+.floating-nav a{
+  transition:.4s ease;
+  color:var(--text-soft);
+  font-size:14px;
+}
+
+.floating-nav a:hover{
+  color:var(--accent);
+  transform:translateY(-2px);
+}
+
+/* ======================================================
+BUTTONS
+====================================================== */
+
+.btn{
+  position:relative;
+  overflow:hidden;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+
+  min-height:58px;
+
+  padding:18px 30px;
+
+  border:none;
+  border-radius:999px;
+
+  cursor:pointer;
+
+  transition:var(--transition);
+
+  font-weight:500;
+}
+
+.btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(
+  120deg,
+  transparent,
+  rgba(255,255,255,.28),
+  transparent
+  );
+  transform:translateX(-120%);
+}
+
+.btn:hover::before{
+  animation:shine 1.2s ease;
+}
+
+@keyframes shine{
+  100%{
+    transform:translateX(120%);
+  }
+}
+
+.btn-primary{
+  background:var(--accent);
+  color:white;
+
+  box-shadow:
+  0 18px 40px rgba(176,125,98,.18);
+}
+
+.btn-primary:hover{
+  transform:translateY(-5px);
+}
+
+.btn-secondary{
+  background:white;
+  border:1px solid var(--line);
+  color:var(--text);
+}
+
+.btn-secondary:hover{
+  transform:translateY(-5px);
+}
+
+.btn:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+/* ======================================================
+HERO
+====================================================== */
+
+.hero{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:120px 0;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:800px;
+  height:800px;
+  border-radius:50%;
+  background:
+  radial-gradient(circle,
+  rgba(176,125,98,.14),
+  transparent 70%);
+  top:-300px;
+  right:-200px;
+  animation:floatGradient 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatGradient{
+
+  0%{
+    transform:translateY(0px) scale(1);
+  }
+
+  100%{
+    transform:translateY(50px) scale(1.08);
+  }
+}
+
+.hero-layout{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:70px;
+  align-items:center;
+}
+
+.hero-copy{
+  position:relative;
+  z-index:2;
+}
+
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(64px,10vw,128px);
+  line-height:.92;
+  letter-spacing:-0.05em;
+  margin-bottom:28px;
+  font-weight:600;
+}
+
+.hero-title span{
+  display:block;
+  color:var(--accent);
+}
+
+.hero-text{
+  max-width:580px;
+  color:var(--text-soft);
+  margin-bottom:42px;
+  font-size:18px;
+}
+
+.hero-meta{
+  display:flex;
+  gap:26px;
+  flex-wrap:wrap;
+  margin-bottom:44px;
+  color:var(--text-soft);
+}
+
+.hero-meta div{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.hero-card{
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(10px);
+
+  border:1px solid rgba(176,125,98,.12);
+
+  border-radius:34px;
+
+  padding:42px;
+
+  box-shadow:var(--shadow);
+
+  position:relative;
+}
+
+.hero-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:
+  linear-gradient(
+  145deg,
+  rgba(255,255,255,.4),
+  transparent
+  );
+  pointer-events:none;
+}
+
+.hero-quote{
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  line-height:1.4;
+}
+
+.hero-card p{
+  margin-top:18px;
+  color:var(--text-soft);
+}
+
+/* ======================================================
+COUNTDOWN
+====================================================== */
+
+.countdown-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+.count-card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:44px 24px;
+  text-align:center;
+  box-shadow:var(--shadow);
+
+  transition:
+  transform .7s ease,
+  box-shadow .7s ease;
+}
+
+.count-card:hover{
+  transform:translateY(-10px);
+  box-shadow:
+  0 30px 60px rgba(176,125,98,.12);
+}
+
+.count-value{
+  display:block;
+  font-size:clamp(46px,6vw,78px);
+  line-height:1;
+  margin-bottom:12px;
+  color:var(--accent);
+  font-family:'Playfair Display',serif;
+}
+
+.count-label{
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--text-soft);
+  font-size:12px;
+}
+
+/* ======================================================
+LOVE STORY
+====================================================== */
+
+.story-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.story-card{
+  background:white;
+  border-radius:32px;
+  padding:42px;
+  border:1px solid #EFE2D6;
+  box-shadow:var(--shadow);
+
+  transition:
+  transform .7s ease,
+  box-shadow .7s ease;
+}
+
+.story-card:hover{
+  transform:translateY(-10px);
+  box-shadow:
+  0 30px 60px rgba(176,125,98,.12);
+}
+
+.story-card span{
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:52px;
+  color:var(--accent);
+  margin-bottom:18px;
+}
+
+.story-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:34px;
+  margin-bottom:14px;
+}
+
+.story-card p{
+  color:var(--text-soft);
+}
+
+/* ======================================================
+TIMELINE
+====================================================== */
+
+.timeline-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.timeline-card{
+  background:white;
+  border-radius:30px;
+  padding:42px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+
+  transition:
+  transform .7s ease,
+  box-shadow .7s ease;
+}
+
+.timeline-card:hover{
+  transform:translateY(-10px);
+  box-shadow:
+  0 30px 60px rgba(176,125,98,.12);
+}
+
+.timeline-icon{
+  width:70px;
+  height:70px;
+
+  border-radius:50%;
+
+  background:#F8EEE7;
+  color:var(--accent);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:26px;
+
+  margin-bottom:26px;
+}
+
+.timeline-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  margin-bottom:14px;
+}
+
+.timeline-card p{
+  color:var(--text-soft);
+}
+
+/* ======================================================
+GALLERY
+====================================================== */
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.gallery-card{
+  min-height:280px;
+
+  border-radius:30px;
+
+  background:
+  linear-gradient(
+  135deg,
+  #F5ECE5,
+  #FBF6F2
+  );
+
+  border:1px solid #EFE2D6;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  color:#9A7B67;
+
+  text-align:center;
+  padding:20px;
+
+  transition:
+  transform .7s ease,
+  box-shadow .7s ease;
+}
+
+.gallery-card.large{
+  grid-column:span 2;
+}
+
+.gallery-card:hover{
+  transform:translateY(-10px);
+  box-shadow:
+  0 30px 60px rgba(176,125,98,.12);
+}
+
+/* ======================================================
+LOCATION
+====================================================== */
+
+.location-card{
+  overflow:hidden;
+
+  border-radius:34px;
+
+  background:white;
+
+  border:1px solid var(--line);
+
+  box-shadow:var(--shadow);
+}
+
+.location-content{
+  padding:44px;
+
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.location-address h3{
+  font-family:'Playfair Display',serif;
+  font-size:40px;
+  margin-bottom:14px;
+}
+
+.location-address p{
+  color:var(--text-soft);
+}
+
+.map-wrap{
+  width:100%;
+  aspect-ratio:16/7;
+}
+
+.map-wrap iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+/* ======================================================
+DRESS CODE
+====================================================== */
+
+.dress-wrapper{
+  display:flex;
+  justify-content:center;
+}
+
+.dress-card{
+  width:min(100%,760px);
+
+  background:white;
+
+  border-radius:34px;
+
+  border:1px solid var(--line);
+
+  padding:58px 50px;
+
+  text-align:center;
+
+  box-shadow:var(--shadow);
+}
+
+.dress-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:52px;
+  margin-bottom:24px;
+}
+
+.dress-card p{
+  color:var(--text-soft);
+}
+
+.palette{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+  margin:36px 0 28px;
+}
+
+.palette span{
+  width:58px;
+  height:58px;
+  border-radius:50%;
+
+  border:2px solid rgba(0,0,0,.04);
+
+  transition:.5s ease;
+}
+
+.palette span:hover{
+  transform:translateY(-6px) scale(1.08);
+}
+
+.palette-note{
+  margin-bottom:34px;
+  color:var(--accent);
+  font-weight:500;
+}
+
+.rule-block{
+  background:#FBF6F1;
+  border:1px solid #EFE2D6;
+
+  border-radius:24px;
+
+  padding:28px;
+
+  margin-bottom:28px;
+}
+
+.rule-block strong{
+  display:block;
+  margin-top:10px;
+}
+
+.style-hints{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.hint{
+  background:#FCF8F4;
+
+  border:1px solid #F0E3D8;
+
+  border-radius:22px;
+
+  padding:20px;
+}
+
+.hint span{
+  display:block;
+  color:var(--accent);
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+/* ======================================================
+RSVP
+====================================================== */
+
+.rsvp-card{
+  max-width:860px;
+  margin:auto;
+
+  background:white;
+
+  border-radius:34px;
+
+  border:1px solid var(--line);
+
+  padding:60px;
+
+  box-shadow:var(--shadow);
+
+  text-align:center;
+}
+
+.rsvp-note{
+  max-width:640px;
+  margin:22px auto 34px;
+  color:var(--text-soft);
+}
+
+.rsvp-warning{
+  background:#FBF6F1;
+  border:1px solid #EFE2D6;
+
+  border-radius:22px;
+
+  padding:20px;
+
+  color:#6F5A4D;
+
+  margin-bottom:34px;
+}
+
+.rsvp-actions{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+/* ======================================================
+FOOTER
+====================================================== */
+
+footer{
+  padding:60px 20px 80px;
+  border-top:1px solid var(--line);
+  text-align:center;
+}
+
+.footer-title{
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  margin-bottom:14px;
+}
+
+.footer-meta{
+  color:var(--text-soft);
+  margin-bottom:10px;
+}
+
+.footer-18{
+  color:var(--accent);
+  font-weight:500;
+}
+
+/* ======================================================
+MUSIC PLAYER
+====================================================== */
+
+.music-toggle{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+
+  width:72px;
+  height:72px;
+
+  border:none;
+  border-radius:50%;
+
+  background:var(--accent);
+  color:white;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+
+  box-shadow:
+  0 18px 40px rgba(176,125,98,.25);
+
+  z-index:1000;
+
+  transition:var(--transition);
+
+  animation:softPulse 4s ease-in-out infinite;
+}
+
+.music-toggle:hover{
+  transform:translateY(-5px);
+}
+
+.music-toggle.playing{
+  animation:spin 7s linear infinite;
+}
+
+@keyframes spin{
+  from{
+    transform:rotate(0deg);
+  }
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes softPulse{
+  0%,100%{
+    transform:scale(1);
+  }
+  50%{
+    transform:scale(1.08);
+  }
+}
+
+/* ======================================================
+TOAST
+====================================================== */
+
+.toast{
+  position:fixed;
+  top:24px;
+  right:24px;
+
+  background:#2E2825;
+  color:white;
+
+  padding:16px 20px;
+
+  border-radius:18px;
+
+  opacity:0;
+  pointer-events:none;
+
+  transform:translateY(-20px);
+
+  transition:.45s ease;
+
+  z-index:9999;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ======================================================
+ANIMATIONS
+====================================================== */
+
+@keyframes floatParticle{
+  from{
+    transform:translateY(0px);
+  }
+  to{
+    transform:translateY(-80px);
+  }
+}
+
+/* ======================================================
+RESPONSIVE
+====================================================== */
+
+@media(max-width:1024px){
+
+  section{
+    padding:96px 0;
+  }
+
+  .hero-layout,
+  .story-grid,
+  .timeline-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:768px){
+
+  section{
+    padding:72px 0;
+  }
+
+  .floating-nav{
+    display:none;
+  }
+
+  .hero{
+    min-height:auto;
+  }
+
+  .hero-title{
+    font-size:74px;
+  }
+
+  .hero-meta{
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .countdown-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .gallery-grid{
+    grid-template-columns:1fr;
+  }
+
+  .gallery-card.large{
+    grid-column:auto;
+  }
+
+  .style-hints{
+    grid-template-columns:1fr;
+  }
+
+  .map-wrap{
+    aspect-ratio:1/1;
+  }
+
+  .rsvp-actions{
+    flex-direction:column;
+  }
+
+  .btn{
+    width:100%;
+  }
+
+  .hero-card,
+  .rsvp-card,
+  .dress-card{
+    padding:34px 26px;
+  }
+
+}
+
+@media(max-width:520px){
+
+  .hero-title{
+    font-size:58px;
+  }
+
+  .section-title{
+    font-size:46px;
+  }
+
+  .count-card{
+    padding:30px 16px;
+  }
+
+  .count-value{
+    font-size:48px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+BACKGROUND ELEMENTS
+====================================================== -->
+
+<div class="scroll-progress"></div>
+<div class="cursor-glow"></div>
+<div class="floating-particles"></div>
+
+<!-- ======================================================
+NAVIGATION
+====================================================== -->
+
+<nav class="floating-nav">
+
+  <a href="#hero">Главная</a>
+  <a href="#story">История</a>
+  <a href="#timeline">День</a>
+  <a href="#location">Локация</a>
+  <a href="#dress">Dress Code</a>
+  <a href="#rsvp">RSVP</a>
+
+</nav>
+
+<!-- ======================================================
+TOAST
+====================================================== -->
+
+<div class="toast" id="toast">
+  Адрес скопирован
+</div>
+
+<!-- ======================================================
+HERO
+====================================================== -->
+
+<header class="hero" id="hero">
+
+  <div class="container hero-layout reveal">
+
+    <div class="hero-copy">
+
+      <div class="eyebrow">
+        <i class="fa-regular fa-star"></i>
+        Wedding Day
+      </div>
+
+      <h1 class="hero-title">
+        Сергей
+        <span>& Бек-Айым</span>
+      </h1>
+
+      <p class="hero-text">
+        Приглашаем вас разделить с нами один из самых красивых и важных дней нашей жизни — день нашей свадьбы.
+      </p>
+
+      <div class="hero-meta">
+
+        <div>
+          <i class="fa-regular fa-calendar"></i>
+          15 августа 2026
+        </div>
+
+        <div>
+          <i class="fa-solid fa-location-dot"></i>
+          Бишкек • «Тополёк»
+        </div>
+
+      </div>
+
+      <a href="#rsvp" class="btn btn-primary">
+        Подтвердить присутствие
+      </a>
+
+    </div>
+
+    <div class="hero-card">
+
+      <div class="hero-quote">
+        «Любовь — это не просто смотреть друг на друга, а смотреть в одном направлении.»
+      </div>
+
+      <p>
+        Мы будем счастливы провести этот вечер вместе с вами.
+      </p>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- ======================================================
+COUNTDOWN
+====================================================== -->
+
+<section>
+
+  <div class="container reveal">
+
+    <div class="eyebrow">
+      <i class="fa-regular fa-clock"></i>
+      Countdown
+    </div>
+
+    <h2 class="section-title">
+      До нашего дня
+    </h2>
+
+    <p class="section-subtitle">
+      Совсем скоро мы скажем друг другу «да».
+    </p>
+
+    <div class="countdown-grid">
+
+      <div class="count-card">
+        <span class="count-value" id="days">00</span>
+        <span class="count-label">дней</span>
+      </div>
+
+      <div class="count-card">
+        <span class="count-value" id="hours">00</span>
+        <span class="count-label">часов</span>
+      </div>
+
+      <div class="count-card">
+        <span class="count-value" id="minutes">00</span>
+        <span class="count-label">минут</span>
+      </div>
+
+      <div class="count-card">
+        <span class="count-value" id="seconds">00</span>
+        <span class="count-label">секунд</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+LOVE STORY
+====================================================== -->
+
+<section id="story">
+
+  <div class="container reveal">
+
+    <div class="eyebrow">
+      <i class="fa-regular fa-heart"></i>
+      Our Story
+    </div>
+
+    <h2 class="section-title">
+      Наша история любви
+    </h2>
+
+    <div class="story-grid">
+
+      <div class="story-card">
+
+        <span>01</span>
+
+        <h3>Первая встреча</h3>
+
+        <p>
+          История, которая однажды превратилась в любовь длиною в жизнь.
+        </p>
+
+      </div>
+
+      <div class="story-card">
+
+        <span>02</span>
+
+        <h3>Предложение</h3>
+
+        <p>
+          Самый важный момент, после которого начался отсчёт до этого дня.
+        </p>
+
+      </div>
+
+      <div class="story-card">
+
+        <span>03</span>
+
+        <h3>15.08.2026</h3>
+
+        <p>
+          День, когда мы будем счастливы разделить эмоции вместе с вами.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+TIMELINE
+====================================================== -->
+
+<section id="timeline">
+
+  <div class="container reveal">
+
+    <div class="eyebrow">
+      <i class="fa-regular fa-calendar"></i>
+      Timeline
+    </div>
+
+    <h2 class="section-title">
+      План дня
+    </h2>
+
+    <div class="timeline-grid">
+
+      <div class="timeline-card">
+
+        <div class="timeline-icon">
+          <i class="fa-regular fa-heart"></i>
+        </div>
+
+        <h3>ЗАГС</h3>
+
+        <p>
+          Торжественная церемония регистрации брака. Время будет сообщено дополнительно.
+        </p>
+
+      </div>
+
+      <div class="timeline-card">
+
+        <div class="timeline-icon">
+          <i class="fa-solid fa-champagne-glasses"></i>
+        </div>
+
+        <h3>Прогулка / фуршет</h3>
+
+        <p>
+          Фотографии, прогулка, тёплое общение и праздничная атмосфера.
+        </p>
+
+      </div>
+
+      <div class="timeline-card">
+
+        <div class="timeline-icon">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+
+        <h3>Банкет</h3>
+
+        <p>
+          Праздничный вечер в ресторане «Тополёк». Начало банкета — 18:00.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+GALLERY
+====================================================== -->
+
+<section>
+
+  <div class="container reveal">
+
+    <div class="eyebrow">
+      <i class="fa-regular fa-image"></i>
+      Moments
+    </div>
+
+    <h2 class="section-title">
+      Галерея
+    </h2>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-card">
+        Наше фото скоро здесь
+      </div>
+
+      <div class="gallery-card large">
+        Наше фото скоро здесь
+      </div>
+
+      <div class="gallery-card">
+        Наше фото скоро здесь
+      </div>
+
+      <div class="gallery-card">
+        Наше фото скоро здесь
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+LOCATION
+====================================================== -->
+
+<section id="location">
+
+  <div class="container reveal">
+
+    <div class="eyebrow">
+      <i class="fa-solid fa-location-dot"></i>
+      Location
+    </div>
+
+    <h2 class="section-title">
+      Локация
+    </h2>
+
+    <div class="location-card">
+
+      <div class="location-content">
+
+        <div class="location-address">
+
+          <h3>Ресторан «Тополёк»</h3>
+
+          <p>
+            Улица Элебесова, 183/1, Бишкек
+          </p>
+
+        </div>
+
+        <button
+          class="btn btn-secondary"
+          onclick="copyAddress()"
+        >
+          <i class="fa-regular fa-copy"></i>
+          Скопировать адрес
+        </button>
+
+      </div>
+
+      <div class="map-wrap">
+
+        <iframe
+          loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=74.6006%2C42.8695%2C74.6206%2C42.8795&layer=mapnik&marker=42.8745%2C74.6106">
+        </iframe>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+DRESS CODE
+====================================================== -->
+
+<section id="dress">
+
+  <div class="container reveal">
+
+    <div class="dress-wrapper">
+
+      <div class="dress-card">
+
+        <h3>Dress code</h3>
+
+        <p>
+          Полуформальный стиль. Просим избегать белого, чёрного и неоновых оттенков. Приветствуются пастельные тона, элегантность и комфорт.
+        </p>
+
+        <div class="palette">
+
+          <span style="background:#F5E6D3"></span>
+          <span style="background:#F1E1C0"></span>
+          <span style="background:#D8C3A5"></span>
+          <span style="background:#A78E6F"></span>
+          <span style="background:#8B6B4A"></span>
+
+        </div>
+
+        <div class="palette-note">
+          ✨ Ориентируйтесь на палитру — будем рады вашему образу! ✨
+        </div>
+
+        <div class="rule-block">
+
+          🚫👶
+
+          <strong>
+            Взрослая свадьба (18+). Пожалуйста, без детей. Спасибо за понимание!
+          </strong>
+
+        </div>
+
+        <div class="style-hints">
+
+          <div class="hint">
+
+            <span>Для мужчин</span>
+
+            earthy-tone suit
+
+          </div>
+
+          <div class="hint">
+
+            <span>Для женщин</span>
+
+            warm-tone dress or suit
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+RSVP
+====================================================== -->
+
+<section id="rsvp">
+
+  <div class="container reveal">
+
+    <div class="rsvp-card">
+
+      <div class="eyebrow">
+        <i class="fa-regular fa-envelope"></i>
+        RSVP
+      </div>
+
+      <h2 class="section-title">
+        Подтвердите присутствие
+      </h2>
+
+      <p class="rsvp-note">
+        Мы будем счастливы разделить этот день вместе с вами.
+      </p>
+
+      <div class="rsvp-warning">
+        18+ • Формат мероприятия предполагает взрослую атмосферу, поэтому мы просим гостей прийти без детей. Благодарим за понимание.
+      </div>
+
+      <div class="rsvp-actions">
+
+        <button
+          class="btn btn-primary"
+          onclick="sendEmail()"
+        >
+          <i class="fa-regular fa-envelope"></i>
+          Подтвердить по Email
+        </button>
+
+        <a
+          href="https://t.me/poseal_7?text=Привет!%20Подтверждаю%20присутствие%20на%20свадьбе%20Сергея%20и%20Бек-Айым%2015%20августа%20✨"
+          target="_blank"
+          class="btn btn-secondary"
+        >
+          <i class="fa-brands fa-telegram"></i>
+          Telegram RSVP
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+FOOTER
+====================================================== -->
+
+<footer>
+
+  <div class="footer-title">
+    С любовью, Сергей и Бек-Айым
+  </div>
+
+  <div class="footer-meta">
+    15 августа 2026 • Бишкек • ресторан «Тополёк»
+  </div>
+
+  <div class="footer-18">
+    18+ • Мероприятие без детей
+  </div>
+
+</footer>
+
+<!-- ======================================================
+MUSIC BUTTON
+====================================================== -->
+
+<button class="music-toggle" id="musicToggle">
+
+  <i class="fa-solid fa-record-vinyl"></i>
+
+</button>
+
+<audio id="audio" preload="none">
+
+  <source
+  src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8e4f6f0.mp3?filename=romantic-piano-ambient-110997.mp3"
+  type="audio/mpeg">
+
+</audio>
+
+<!-- ======================================================
+SCRIPTS
+====================================================== -->
+
+<script>
+
+/* ======================================================
+EMAIL RSVP
+====================================================== */
+
+let emailRecipient =
+"ваш-email@example.com";
+
+function sendEmail(){
+
+  const subject =
+  encodeURIComponent(
+  "Подтверждение на свадьбу Сергея и Бек-Айым"
+  );
+
+  const body =
+  encodeURIComponent(
+  "Привет! Подтверждаю своё присутствие на свадьбе 15 августа 2026 года. С удовольствием приду."
+  );
+
+  window.location.href =
+  `mailto:${emailRecipient}?subject=${subject}&body=${body}`;
+}
+
+/* ======================================================
+COUNTDOWN
+====================================================== */
+
+const weddingDate =
+new Date("2026-08-15T00:00:00").getTime();
+
+function updateCountdown(){
+
+  const now = new Date().getTime();
+
+  const distance =
+  weddingDate - now;
+
+  const days =
+  Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  const hours =
+  Math.floor((distance % (1000 * 60 * 60 * 24))
+  / (1000 * 60 * 60));
+
+  const minutes =
+  Math.floor((distance % (1000 * 60 * 60))
+  / (1000 * 60));
+
+  const seconds =
+  Math.floor((distance % (1000 * 60))
+  / 1000);
+
+  document.getElementById("days").textContent =
+  String(days).padStart(2,'0');
+
+  document.getElementById("hours").textContent =
+  String(hours).padStart(2,'0');
+
+  document.getElementById("minutes").textContent =
+  String(minutes).padStart(2,'0');
+
+  document.getElementById("seconds").textContent =
+  String(seconds).padStart(2,'0');
+}
+
+setInterval(updateCountdown,1000);
+
+updateCountdown();
+
+/* ======================================================
+COPY ADDRESS
+====================================================== */
+
+function copyAddress(){
+
+  navigator.clipboard.writeText(
+  "Улица Элебесова, 183/1, Бишкек"
+  );
+
+  const toast =
+  document.getElementById("toast");
+
+  toast.classList.add("show");
+
+  setTimeout(()=>{
+
+    toast.classList.remove("show");
+
+  },2500);
+}
+
+/* ======================================================
+REVEAL
+====================================================== */
+
+const revealItems =
+document.querySelectorAll(".reveal");
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+  entries.forEach((entry)=>{
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add("visible");
+
+    }
+
+  });
+
+},{
+  threshold:.14
+});
+
+revealItems.forEach((item)=>{
+
+  observer.observe(item);
+
+});
+
+/* ======================================================
+SCROLL PROGRESS
+====================================================== */
+
+const progressBar =
+document.querySelector('.scroll-progress');
+
+window.addEventListener('scroll',()=>{
+
+  const scrollTop =
+  window.scrollY;
+
+  const docHeight =
+  document.body.scrollHeight -
+  window.innerHeight;
+
+  const progress =
+  (scrollTop / docHeight) * 100;
+
+  progressBar.style.width =
+  progress + '%';
+
+});
+
+/* ======================================================
+CURSOR GLOW
+====================================================== */
+
+const glow =
+document.querySelector('.cursor-glow');
+
+window.addEventListener('mousemove',(e)=>{
+
+  glow.style.left =
+  e.clientX + 'px';
+
+  glow.style.top =
+  e.clientY + 'px';
+
+});
+
+/* ======================================================
+PARTICLES
+====================================================== */
+
+const particleContainer =
+document.querySelector('.floating-particles');
+
+for(let i=0;i<24;i++){
+
+  const particle =
+  document.createElement('span');
+
+  particle.style.position = 'fixed';
+
+  particle.style.width =
+  Math.random()*6 + 2 + 'px';
+
+  particle.style.height =
+  particle.style.width;
+
+  particle.style.background =
+  'rgba(176,125,98,.12)';
+
+  particle.style.borderRadius =
+  '50%';
+
+  particle.style.left =
+  Math.random()*100 + 'vw';
+
+  particle.style.top =
+  Math.random()*100 + 'vh';
+
+  particle.style.pointerEvents =
+  'none';
+
+  particle.style.animation =
+  `floatParticle ${6 + Math.random()*10}s linear infinite alternate`;
+
+  particleContainer.appendChild(particle);
+}
+
+/* ======================================================
+MUSIC PLAYER
+====================================================== */
+
+const musicButton =
+document.getElementById("musicToggle");
+
+const audio =
+document.getElementById("audio");
+
+let isPlaying = false;
+
+musicButton.addEventListener("click", async ()=>{
+
+  try{
+
+    if(!isPlaying){
+
+      await audio.play();
+
+      isPlaying = true;
+
+      musicButton.classList.add("playing");
+
+    }else{
+
+      audio.pause();
+
+      isPlaying = false;
+
+      musicButton.classList.remove("playing");
+
+    }
+
+  }catch(error){
+
+    alert(
+    "Не удалось загрузить музыку."
+    );
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
